@@ -1,0 +1,23 @@
+# BDD Test Automation Framework Dependencies
+# Amazon.com E-commerce Testing with Behave and Selenium
+
+# Core Testing Framework
+behave==1.2.6
+
+# Selenium WebDriver
+selenium==4.15.2
+
+# WebDriver Manager - Auto-manages browser drivers
+webdriver-manager==4.0.1
+
+# Configuration Management
+python-dotenv==1.0.0
+
+# Reporting
+allure-behave==2.13.2
+
+# Utilities
+PyYAML==6.0.1
+
+# For better assertions
+assertpy==1.1

@@ -1,0 +1,1075 @@
+@navigation
+Feature: Site Navigation # features/navigation.feature:2
+  As a customer
+  I want to navigate through Amazon's website
+  So that I can browse different sections and find what I need
+  Background:   # features/navigation.feature:7
+
+  @smoke @nav_home
+  Scenario: Verify home page key elements are present  # features/navigation.feature:11
+    Given I am on the Amazon home page                 # features/steps/common_steps.py:16
+    Then I should see the search bar                   # features/steps/navigation_steps.py:17
+    And I should see the cart icon                     # features/steps/navigation_steps.py:24
+    And I should see the sign-in link                  # features/steps/navigation_steps.py:31
+    And I should see the Amazon logo                   # features/steps/navigation_steps.py:38
+
+  @nav_logo
+  Scenario: Navigate to home page via logo  # features/navigation.feature:18
+    Given I am on the Amazon home page      # features/steps/common_steps.py:16
+    When I search for "laptop"              # features/steps/search_steps.py:15
+    And I click on the Amazon logo          # features/steps/common_steps.py:48
+    Then I should be on the home page       # features/steps/common_steps.py:76
+
+  @nav_cart
+  Scenario: Navigate to cart from home page  # features/navigation.feature:24
+    Given I am on the Amazon home page       # features/steps/common_steps.py:16
+    When I click on the cart icon            # features/steps/common_steps.py:55
+    Then I should be on the cart page        # features/steps/common_steps.py:83
+
+  @nav_departments
+  Scenario: Navigate through department categories  # features/navigation.feature:29
+    Given I am on the Amazon home page              # features/steps/common_steps.py:16
+    When I open the hamburger menu                  # features/steps/navigation_steps.py:47
+    Then I should see department categories listed  # features/steps/navigation_steps.py:71
+      Assertion Failed: Department categories are not visible in the menu
+      Captured logging:
+      INFO:test:[Navigate through department categories] STEP: Given I am on the Amazon home page
+      INFO:HomePage:Navigated to: https://www.amazon.com
+      INFO:HomePage:Opened Amazon home page
+      INFO:test:[Navigate through department categories] STEP: When I open the hamburger menu
+      INFO:test:[Navigate through department categories] STEP: Then I should see department categories listed
+      ERROR:HomePage:Timeout waiting for element: ('css selector', 'ul.hmenu-visible li')
+      ERROR:environment:    Step failed: Then I should see department categories listed
+
+
+  @nav_deals
+  Scenario: Navigate to Today's Deals  # features/navigation.feature:34
+    Given I am on the Amazon home page # features/steps/common_steps.py:16
+    When I click on Today's Deals link # features/steps/navigation_steps.py:54
+      Traceback (most recent call last):
+        File "/Users/balajirp/Desktop/Automation Project/.venv/lib/python3.13/site-packages/behave/model.py", line 1329, in run
+          match.run(runner.context)
+          ~~~~~~~~~^^^^^^^^^^^^^^^^
+        File "/Users/balajirp/Desktop/Automation Project/.venv/lib/python3.13/site-packages/behave/matchers.py", line 98, in run
+          self.func(context, *args, **kwargs)
+          ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+        File "features/steps/navigation_steps.py", line 58, in step_click_todays_deals
+          context.home_page.click_todays_deals()
+          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+        File "/Users/balajirp/Desktop/Automation Project/pages/home_page.py", line 277, in click_todays_deals
+          self.click(self.TODAYS_DEALS)
+          ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+        File "/Users/balajirp/Desktop/Automation Project/pages/base_page.py", line 177, in click
+          element = self.wait_for_element(locator, timeout, 'clickable')
+        File "/Users/balajirp/Desktop/Automation Project/pages/base_page.py", line 105, in wait_for_element
+          element = wait.until(ec_condition(locator))
+        File "/Users/balajirp/Desktop/Automation Project/.venv/lib/python3.13/site-packages/selenium/webdriver/support/wait.py", line 101, in until
+          raise TimeoutException(message, screen, stacktrace)
+      selenium.common.exceptions.TimeoutException: Message: 
+      Stacktrace:
+      0   chromedriver                        0x0000000102effdfc cxxbridge1$str$ptr + 3031016
+      1   chromedriver                        0x0000000102ef7cb8 cxxbridge1$str$ptr + 2997924
+      2   chromedriver                        0x00000001029f2b90 _RNvCsgXDX2mvAJAg_7___rustc35___rust_no_alloc_shim_is_unstable_v2 + 74192
+      3   chromedriver                        0x0000000102a39ab4 _RNvCsgXDX2mvAJAg_7___rustc35___rust_no_alloc_shim_is_unstable_v2 + 364788
+      4   chromedriver                        0x0000000102a7aa28 _RNvCsgXDX2mvAJAg_7___rustc35___rust_no_alloc_shim_is_unstable_v2 + 630888
+      5   chromedriver                        0x0000000102a2e22c _RNvCsgXDX2mvAJAg_7___rustc35___rust_no_alloc_shim_is_unstable_v2 + 317548
+      6   chromedriver                        0x0000000102ec4194 cxxbridge1$str$ptr + 2786176
+      7   chromedriver                        0x0000000102ec7900 cxxbridge1$str$ptr + 2800364
+      8   chromedriver                        0x0000000102ea442c cxxbridge1$str$ptr + 2655768
+      9   chromedriver                        0x0000000102ec8170 cxxbridge1$str$ptr + 2802524
+      10  chromedriver                        0x0000000102e94e10 cxxbridge1$str$ptr + 2592764
+      11  chromedriver                        0x0000000102ee714c cxxbridge1$str$ptr + 2929464
+      12  chromedriver                        0x0000000102ee72cc cxxbridge1$str$ptr + 2929848
+      13  chromedriver                        0x0000000102ef7910 cxxbridge1$str$ptr + 2996988
+      14  libsystem_pthread.dylib             0x000000019e0b1c08 _pthread_start + 136
+      15  libsystem_pthread.dylib             0x000000019e0acba8 thread_start + 8
+      
+      
+      Captured logging:
+      INFO:test:[Navigate to Today's Deals] STEP: Given I am on the Amazon home page
+      INFO:HomePage:Navigated to: https://www.amazon.com
+      INFO:HomePage:Opened Amazon home page
+      INFO:test:[Navigate to Today's Deals] STEP: When I click on Today's Deals link
+      ERROR:HomePage:Timeout waiting for element: ('css selector', "a[data-csa-c-slot-id='nav_cs_1']")
+      ERROR:environment:    Step failed: When I click on Today's Deals link
+
+    Then I should be on the deals page # None
+
+  @nav_search_category
+  Scenario: Search within a specific category                     # features/navigation.feature:39
+    Given I am on the Amazon home page                            # features/steps/common_steps.py:16
+    When I select "Electronics" from the search category dropdown # features/steps/navigation_steps.py:61
+      Traceback (most recent call last):
+        File "/Users/balajirp/Desktop/Automation Project/.venv/lib/python3.13/site-packages/behave/model.py", line 1329, in run
+          match.run(runner.context)
+          ~~~~~~~~~^^^^^^^^^^^^^^^^
+        File "/Users/balajirp/Desktop/Automation Project/.venv/lib/python3.13/site-packages/behave/matchers.py", line 98, in run
+          self.func(context, *args, **kwargs)
+          ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+        File "features/steps/navigation_steps.py", line 65, in step_select_search_category
+          context.home_page.select_search_category(category)
+          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^
+        File "/Users/balajirp/Desktop/Automation Project/pages/home_page.py", line 148, in select_search_category
+          self.select_from_dropdown(self.SEARCH_DROPDOWN, category, by='visible_text')
+          ~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        File "/Users/balajirp/Desktop/Automation Project/pages/base_page.py", line 270, in select_from_dropdown
+          element = self.wait_for_element(locator, timeout, 'clickable')
+        File "/Users/balajirp/Desktop/Automation Project/pages/base_page.py", line 105, in wait_for_element
+          element = wait.until(ec_condition(locator))
+        File "/Users/balajirp/Desktop/Automation Project/.venv/lib/python3.13/site-packages/selenium/webdriver/support/wait.py", line 101, in until
+          raise TimeoutException(message, screen, stacktrace)
+      selenium.common.exceptions.TimeoutException: Message: 
+      Stacktrace:
+      0   chromedriver                        0x0000000102a7fdfc cxxbridge1$str$ptr + 3031016
+      1   chromedriver                        0x0000000102a77cb8 cxxbridge1$str$ptr + 2997924
+      2   chromedriver                        0x0000000102572b90 _RNvCsgXDX2mvAJAg_7___rustc35___rust_no_alloc_shim_is_unstable_v2 + 74192
+      3   chromedriver                        0x00000001025b9ab4 _RNvCsgXDX2mvAJAg_7___rustc35___rust_no_alloc_shim_is_unstable_v2 + 364788
+      4   chromedriver                        0x00000001025faa28 _RNvCsgXDX2mvAJAg_7___rustc35___rust_no_alloc_shim_is_unstable_v2 + 630888
+      5   chromedriver                        0x00000001025ae22c _RNvCsgXDX2mvAJAg_7___rustc35___rust_no_alloc_shim_is_unstable_v2 + 317548
+      6   chromedriver                        0x0000000102a44194 cxxbridge1$str$ptr + 2786176
+      7   chromedriver                        0x0000000102a47900 cxxbridge1$str$ptr + 2800364
+      8   chromedriver                        0x0000000102a2442c cxxbridge1$str$ptr + 2655768
+      9   chromedriver                        0x0000000102a48170 cxxbridge1$str$ptr + 2802524
+      10  chromedriver                        0x0000000102a14e10 cxxbridge1$str$ptr + 2592764
+      11  chromedriver                        0x0000000102a6714c cxxbridge1$str$ptr + 2929464
+      12  chromedriver                        0x0000000102a672cc cxxbridge1$str$ptr + 2929848
+      13  chromedriver                        0x0000000102a77910 cxxbridge1$str$ptr + 2996988
+      14  libsystem_pthread.dylib             0x000000019e0b1c08 _pthread_start + 136
+      15  libsystem_pthread.dylib             0x000000019e0acba8 thread_start + 8
+      
+      
+      Captured logging:
+      INFO:test:[Search within a specific category] STEP: Given I am on the Amazon home page
+      INFO:HomePage:Navigated to: https://www.amazon.com
+      INFO:HomePage:Opened Amazon home page
+      INFO:test:[Search within a specific category] STEP: When I select "Electronics" from the search category dropdown
+      ERROR:HomePage:Timeout waiting for element: ('id', 'searchDropdownBox')
+      ERROR:environment:    Step failed: When I select "Electronics" from the search category dropdown
+
+    And I search for "cable"                                      # None
+    Then I should see search results displayed                    # None
+    And the results should be filtered to Electronics category    # None
+
+  @nav_back
+  Scenario: Browser back navigation works correctly  # features/navigation.feature:46
+    Given I am on the Amazon home page               # features/steps/common_steps.py:16
+    When I search for "laptop"                       # features/steps/search_steps.py:15
+    And I click on the first product                 # features/steps/cart_steps.py:18
+    And I navigate back                              # features/steps/common_steps.py:70
+    Then I should see search results displayed       # features/steps/search_steps.py:39
+
+@product
+Feature: Product Details # features/product_details.feature:2
+  As a customer
+  I want to view product details
+  So that I can make informed purchase decisions
+  Background:   # features/product_details.feature:7
+
+  @smoke @product_details
+  Scenario: Verify product detail page elements  # features/product_details.feature:11
+    Given I am on the Amazon home page           # features/steps/common_steps.py:16
+    When I search for "bluetooth speaker"        # features/steps/search_steps.py:15
+    And I click on the first product             # features/steps/cart_steps.py:18
+    Then I should be on the product detail page  # features/steps/navigation_steps.py:100
+    And I should see the product title           # features/steps/product_steps.py:16
+    And I should see the product price           # features/steps/product_steps.py:26
+    And I should see the product rating          # features/steps/product_steps.py:33
+    And I should see the Add to Cart button      # features/steps/product_steps.py:44
+
+  @product_image
+  Scenario: Verify product image is displayed     # features/product_details.feature:21
+    Given I am on the Amazon home page            # features/steps/common_steps.py:16
+    When I search for "headphones"                # features/steps/search_steps.py:15
+    And I click on the first product              # features/steps/cart_steps.py:18
+    Then I should see the product image displayed # features/steps/product_steps.py:52
+
+  @product_description
+  Scenario: Verify product description is available          # features/product_details.feature:27
+    Given I am on the Amazon home page                       # features/steps/common_steps.py:16
+    When I search for "laptop stand"                         # features/steps/search_steps.py:15
+    And I click on the first product                         # features/steps/cart_steps.py:18
+    Then I should see product feature bullets or description # features/steps/product_steps.py:60
+
+  @product_rating_details
+  Scenario: View product rating details             # features/product_details.feature:33
+    Given I am on the Amazon home page              # features/steps/common_steps.py:16
+    When I search for "wireless mouse"              # features/steps/search_steps.py:15
+    And I click on the first product                # features/steps/cart_steps.py:18
+    Then I should see the product rating            # features/steps/product_steps.py:33
+    And I should see the number of customer reviews # features/steps/product_steps.py:73
+
+  @product_availability
+  Scenario: Check product availability status  # features/product_details.feature:40
+    Given I am on the Amazon home page         # features/steps/common_steps.py:16
+    When I search for "popular book"           # features/steps/search_steps.py:15
+    And I click on the first product           # features/steps/cart_steps.py:18
+      Traceback (most recent call last):
+        File "/Users/balajirp/Desktop/Automation Project/.venv/lib/python3.13/site-packages/behave/model.py", line 1329, in run
+          match.run(runner.context)
+          ~~~~~~~~~^^^^^^^^^^^^^^^^
+        File "/Users/balajirp/Desktop/Automation Project/.venv/lib/python3.13/site-packages/behave/matchers.py", line 98, in run
+          self.func(context, *args, **kwargs)
+          ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+        File "features/steps/cart_steps.py", line 22, in step_click_first_product
+          context.search_results_page.click_first_product()
+          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+        File "/Users/balajirp/Desktop/Automation Project/pages/search_results_page.py", line 196, in click_first_product
+          self.click_product_by_index(0)
+          ~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^
+        File "/Users/balajirp/Desktop/Automation Project/pages/search_results_page.py", line 192, in click_product_by_index
+          raise IndexError(f"Product index {index} out of range. Only {len(links)} products found.")
+      IndexError: Product index 0 out of range. Only 0 products found.
+      
+      Captured logging:
+      INFO:test:[Check product availability status] STEP: Given I am on the Amazon home page
+      INFO:HomePage:Navigated to: https://www.amazon.com
+      INFO:HomePage:Opened Amazon home page
+      INFO:test:[Check product availability status] STEP: When I search for "popular book"
+      INFO:HomePage:Searched for: popular book
+      INFO:test:[Check product availability status] STEP: And I click on the first product
+      WARNING:SearchResultsPage:No elements found: ('css selector', "div[data-component-type='s-search-result'] h2 a, div.s-result-item h2 a, a.a-link-normal.s-line-clamp-2")
+      ERROR:environment:    Step failed: And I click on the first product
+
+    Then I should see the availability status  # None
+
+  @product_price_formats
+  Scenario: Verify price display format              # features/product_details.feature:46
+    Given I am on the Amazon home page               # features/steps/common_steps.py:16
+    When I search for "kitchen knife"                # features/steps/search_steps.py:15
+    And I click on the first product                 # features/steps/cart_steps.py:18
+      Traceback (most recent call last):
+        File "/Users/balajirp/Desktop/Automation Project/.venv/lib/python3.13/site-packages/behave/model.py", line 1329, in run
+          match.run(runner.context)
+          ~~~~~~~~~^^^^^^^^^^^^^^^^
+        File "/Users/balajirp/Desktop/Automation Project/.venv/lib/python3.13/site-packages/behave/matchers.py", line 98, in run
+          self.func(context, *args, **kwargs)
+          ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+        File "features/steps/cart_steps.py", line 22, in step_click_first_product
+          context.search_results_page.click_first_product()
+          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+        File "/Users/balajirp/Desktop/Automation Project/pages/search_results_page.py", line 196, in click_first_product
+          self.click_product_by_index(0)
+          ~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^
+        File "/Users/balajirp/Desktop/Automation Project/pages/search_results_page.py", line 192, in click_product_by_index
+          raise IndexError(f"Product index {index} out of range. Only {len(links)} products found.")
+      IndexError: Product index 0 out of range. Only 0 products found.
+      
+      Captured logging:
+      INFO:test:[Verify price display format] STEP: Given I am on the Amazon home page
+      INFO:HomePage:Navigated to: https://www.amazon.com
+      INFO:HomePage:Opened Amazon home page
+      INFO:test:[Verify price display format] STEP: When I search for "kitchen knife"
+      INFO:HomePage:Searched for: kitchen knife
+      INFO:test:[Verify price display format] STEP: And I click on the first product
+      WARNING:SearchResultsPage:No elements found: ('css selector', "div[data-component-type='s-search-result'] h2 a, div.s-result-item h2 a, a.a-link-normal.s-line-clamp-2")
+      ERROR:environment:    Step failed: And I click on the first product
+
+    Then the product price should be in valid format # None
+
+  @product_quantity
+  Scenario: Select product quantity before adding to cart  # features/product_details.feature:52
+    Given I am on the Amazon home page                     # features/steps/common_steps.py:16
+    When I search for "pen set"                            # features/steps/search_steps.py:15
+    And I click on the first product                       # features/steps/cart_steps.py:18
+      Traceback (most recent call last):
+        File "/Users/balajirp/Desktop/Automation Project/.venv/lib/python3.13/site-packages/behave/model.py", line 1329, in run
+          match.run(runner.context)
+          ~~~~~~~~~^^^^^^^^^^^^^^^^
+        File "/Users/balajirp/Desktop/Automation Project/.venv/lib/python3.13/site-packages/behave/matchers.py", line 98, in run
+          self.func(context, *args, **kwargs)
+          ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+        File "features/steps/cart_steps.py", line 22, in step_click_first_product
+          context.search_results_page.click_first_product()
+          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+        File "/Users/balajirp/Desktop/Automation Project/pages/search_results_page.py", line 196, in click_first_product
+          self.click_product_by_index(0)
+          ~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^
+        File "/Users/balajirp/Desktop/Automation Project/pages/search_results_page.py", line 192, in click_product_by_index
+          raise IndexError(f"Product index {index} out of range. Only {len(links)} products found.")
+      IndexError: Product index 0 out of range. Only 0 products found.
+      
+      Captured logging:
+      INFO:test:[Select product quantity before adding to cart] STEP: Given I am on the Amazon home page
+      INFO:HomePage:Navigated to: https://www.amazon.com
+      INFO:HomePage:Opened Amazon home page
+      INFO:test:[Select product quantity before adding to cart] STEP: When I search for "pen set"
+      INFO:HomePage:Searched for: pen set
+      INFO:test:[Select product quantity before adding to cart] STEP: And I click on the first product
+      WARNING:SearchResultsPage:No elements found: ('css selector', "div[data-component-type='s-search-result'] h2 a, div.s-result-item h2 a, a.a-link-normal.s-line-clamp-2")
+      ERROR:environment:    Step failed: And I click on the first product
+
+    And I set the quantity to 2                            # None
+    And I add the product to cart                          # None
+    Then the cart count should reflect the quantity added  # None
+
+  @product_multiple_view
+  Scenario: View multiple products from search results  # features/product_details.feature:60
+    Given I am on the Amazon home page                  # features/steps/common_steps.py:16
+    When I search for "water bottle"                    # features/steps/search_steps.py:15
+    And I click on product at index 0                   # features/steps/cart_steps.py:26
+      Traceback (most recent call last):
+        File "/Users/balajirp/Desktop/Automation Project/.venv/lib/python3.13/site-packages/behave/model.py", line 1329, in run
+          match.run(runner.context)
+          ~~~~~~~~~^^^^^^^^^^^^^^^^
+        File "/Users/balajirp/Desktop/Automation Project/.venv/lib/python3.13/site-packages/behave/matchers.py", line 98, in run
+          self.func(context, *args, **kwargs)
+          ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+        File "features/steps/cart_steps.py", line 30, in step_click_product_at_index
+          context.search_results_page.click_product_by_index(index)
+          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^
+        File "/Users/balajirp/Desktop/Automation Project/pages/search_results_page.py", line 192, in click_product_by_index
+          raise IndexError(f"Product index {index} out of range. Only {len(links)} products found.")
+      IndexError: Product index 0 out of range. Only 0 products found.
+      
+      Captured logging:
+      INFO:test:[View multiple products from search results] STEP: Given I am on the Amazon home page
+      INFO:HomePage:Navigated to: https://www.amazon.com
+      INFO:HomePage:Opened Amazon home page
+      INFO:test:[View multiple products from search results] STEP: When I search for "water bottle"
+      INFO:HomePage:Searched for: water bottle
+      INFO:test:[View multiple products from search results] STEP: And I click on product at index 0
+      WARNING:SearchResultsPage:No elements found: ('css selector', "div[data-component-type='s-search-result'] h2 a, div.s-result-item h2 a, a.a-link-normal.s-line-clamp-2")
+      ERROR:environment:    Step failed: And I click on product at index 0
+
+    Then I should see the product title                 # None
+    When I navigate back                                # None
+    And I click on product at index 1                   # None
+    Then I should see the product title                 # None
+
+@search
+Feature: Product Search # features/search.feature:2
+  As a customer
+  I want to search for products on Amazon
+  So that I can find items I want to purchase
+  Background:   # features/search.feature:7
+
+  @smoke @search_basic
+  Scenario: Search for a product by keyword                 # features/search.feature:11
+    Given I am on the Amazon home page                      # features/steps/common_steps.py:16
+    When I search for "wireless headphones"                 # features/steps/search_steps.py:15
+    Then I should see search results displayed              # features/steps/search_steps.py:39
+    And the result count should be greater than zero        # features/steps/search_steps.py:49
+    And the search results should contain relevant products # features/steps/search_steps.py:57
+
+  @search_multiple
+  Scenario Outline: Search for different product categories -- @1.1   # features/search.feature:25
+    Given I am on the Amazon home page                                # features/steps/common_steps.py:16
+    When I search for "laptop"                                        # features/steps/search_steps.py:15
+    Then I should see search results displayed                        # features/steps/search_steps.py:39
+    And the result count should be greater than zero                  # features/steps/search_steps.py:49
+
+  @search_multiple
+  Scenario Outline: Search for different product categories -- @1.2   # features/search.feature:26
+    Given I am on the Amazon home page                                # features/steps/common_steps.py:16
+    When I search for "python programming book"                       # features/steps/search_steps.py:15
+    Then I should see search results displayed                        # features/steps/search_steps.py:39
+    And the result count should be greater than zero                  # features/steps/search_steps.py:49
+
+  @search_multiple
+  Scenario Outline: Search for different product categories -- @1.3   # features/search.feature:27
+    Given I am on the Amazon home page                                # features/steps/common_steps.py:16
+    When I search for "kitchen utensils"                              # features/steps/search_steps.py:15
+    Then I should see search results displayed                        # features/steps/search_steps.py:39
+    And the result count should be greater than zero                  # features/steps/search_steps.py:49
+
+  @search_multiple
+  Scenario Outline: Search for different product categories -- @1.4   # features/search.feature:28
+    Given I am on the Amazon home page                                # features/steps/common_steps.py:16
+    When I search for "running shoes"                                 # features/steps/search_steps.py:15
+    Then I should see search results displayed                        # features/steps/search_steps.py:39
+    And the result count should be greater than zero                  # features/steps/search_steps.py:49
+
+  @search_empty
+  Scenario: Search with no results                        # features/search.feature:31
+    Given I am on the Amazon home page                    # features/steps/common_steps.py:16
+    When I search for "xyznonexistentproduct12345"        # features/steps/search_steps.py:15
+    Then I should see no results or a suggestions message # features/steps/search_steps.py:77
+
+  @search_partial
+  Scenario: Search with partial keyword                         # features/search.feature:36
+    Given I am on the Amazon home page                          # features/steps/common_steps.py:16
+    When I search for "iph"                                     # features/steps/search_steps.py:15
+    Then I should see search results displayed                  # features/steps/search_steps.py:39
+    And the results should include products related to "iphone" # features/steps/search_steps.py:91
+
+  @search_special
+  Scenario: Search with special characters           # features/search.feature:42
+    Given I am on the Amazon home page               # features/steps/common_steps.py:16
+    When I search for "USB-C cable"                  # features/steps/search_steps.py:15
+    Then I should see search results displayed       # features/steps/search_steps.py:39
+    And the result count should be greater than zero # features/steps/search_steps.py:49
+
+  @search_suggestions
+  Scenario: Verify search suggestions appear                  # features/search.feature:48
+    Given I am on the Amazon home page                        # features/steps/common_steps.py:16
+    When I type "laptop" in the search box without submitting # features/steps/search_steps.py:24
+    Then I should see search suggestions appear               # features/steps/search_steps.py:107
+
+@cart
+Feature: Shopping Cart # features/shopping_cart.feature:2
+  As a customer
+  I want to manage items in my shopping cart
+  So that I can purchase the products I want
+  Background:   # features/shopping_cart.feature:7
+
+  @smoke @cart_add
+  Scenario: Add a product to cart from search results  # features/shopping_cart.feature:11
+    Given I am on the Amazon home page                 # features/steps/common_steps.py:16
+    When I search for "USB cable"                      # features/steps/search_steps.py:15
+    And I click on the first product                   # features/steps/cart_steps.py:18
+    And I add the product to cart                      # features/steps/cart_steps.py:34
+    Then the cart count should be updated to 1         # features/steps/cart_steps.py:43
+    And I should see an add to cart confirmation       # features/steps/cart_steps.py:58
+
+  @cart_verify
+  Scenario: Verify cart contents after adding item  # features/shopping_cart.feature:19
+    Given I am on the Amazon home page              # features/steps/common_steps.py:16
+    When I search for "notebook"                    # features/steps/search_steps.py:15
+    And I click on the first product                # features/steps/cart_steps.py:18
+    And I add the product to cart                   # features/steps/cart_steps.py:34
+    And I navigate to the cart                      # features/steps/common_steps.py:63
+    Then I should see the product in the cart       # features/steps/cart_steps.py:83
+    And the cart should not be empty                # features/steps/cart_steps.py:91
+
+  @cart_update_quantity
+  Scenario: Update item quantity in cart             # features/shopping_cart.feature:28
+    Given I am on the Amazon home page               # features/steps/common_steps.py:16
+    Given I have added a product to the cart         # features/steps/common_steps.py:24
+      Traceback (most recent call last):
+        File "/Users/balajirp/Desktop/Automation Project/.venv/lib/python3.13/site-packages/behave/model.py", line 1329, in run
+          match.run(runner.context)
+          ~~~~~~~~~^^^^^^^^^^^^^^^^
+        File "/Users/balajirp/Desktop/Automation Project/.venv/lib/python3.13/site-packages/behave/matchers.py", line 98, in run
+          self.func(context, *args, **kwargs)
+          ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+        File "features/steps/common_steps.py", line 41, in step_add_product_to_cart_setup
+          context.search_results_page.click_first_product()
+          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+        File "/Users/balajirp/Desktop/Automation Project/pages/search_results_page.py", line 196, in click_first_product
+          self.click_product_by_index(0)
+          ~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^
+        File "/Users/balajirp/Desktop/Automation Project/pages/search_results_page.py", line 192, in click_product_by_index
+          raise IndexError(f"Product index {index} out of range. Only {len(links)} products found.")
+      IndexError: Product index 0 out of range. Only 0 products found.
+      
+      Captured logging:
+      INFO:test:[Update item quantity in cart] STEP: Given I am on the Amazon home page
+      INFO:HomePage:Navigated to: https://www.amazon.com
+      INFO:HomePage:Opened Amazon home page
+      INFO:test:[Update item quantity in cart] STEP: Given I have added a product to the cart
+      INFO:HomePage:Navigated to: https://www.amazon.com
+      INFO:HomePage:Opened Amazon home page
+      INFO:HomePage:Searched for: notebook
+      WARNING:SearchResultsPage:No elements found: ('css selector', "div[data-component-type='s-search-result'] h2 a, div.s-result-item h2 a, a.a-link-normal.s-line-clamp-2")
+      ERROR:environment:    Step failed: Given I have added a product to the cart
+
+    When I navigate to the cart                      # None
+    And I update the quantity of the first item to 2 # None
+    Then the item quantity should be 2               # None
+    And the cart subtotal should be updated          # None
+
+  @cart_remove
+  Scenario: Remove item from cart             # features/shopping_cart.feature:36
+    Given I am on the Amazon home page        # features/steps/common_steps.py:16
+    Given I have added a product to the cart  # features/steps/common_steps.py:24
+      Traceback (most recent call last):
+        File "/Users/balajirp/Desktop/Automation Project/.venv/lib/python3.13/site-packages/behave/model.py", line 1329, in run
+          match.run(runner.context)
+          ~~~~~~~~~^^^^^^^^^^^^^^^^
+        File "/Users/balajirp/Desktop/Automation Project/.venv/lib/python3.13/site-packages/behave/matchers.py", line 98, in run
+          self.func(context, *args, **kwargs)
+          ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+        File "features/steps/common_steps.py", line 41, in step_add_product_to_cart_setup
+          context.search_results_page.click_first_product()
+          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+        File "/Users/balajirp/Desktop/Automation Project/pages/search_results_page.py", line 196, in click_first_product
+          self.click_product_by_index(0)
+          ~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^
+        File "/Users/balajirp/Desktop/Automation Project/pages/search_results_page.py", line 192, in click_product_by_index
+          raise IndexError(f"Product index {index} out of range. Only {len(links)} products found.")
+      IndexError: Product index 0 out of range. Only 0 products found.
+      
+      Captured logging:
+      INFO:test:[Remove item from cart] STEP: Given I am on the Amazon home page
+      INFO:HomePage:Navigated to: https://www.amazon.com
+      INFO:HomePage:Opened Amazon home page
+      INFO:test:[Remove item from cart] STEP: Given I have added a product to the cart
+      INFO:HomePage:Navigated to: https://www.amazon.com
+      INFO:HomePage:Opened Amazon home page
+      INFO:HomePage:Searched for: notebook
+      WARNING:SearchResultsPage:No elements found: ('css selector', "div[data-component-type='s-search-result'] h2 a, div.s-result-item h2 a, a.a-link-normal.s-line-clamp-2")
+      ERROR:environment:    Step failed: Given I have added a product to the cart
+
+    When I navigate to the cart               # None
+    And I remove the first item from the cart # None
+    Then the cart should be empty             # None
+
+  @cart_multiple
+  Scenario: Add multiple different products to cart  # features/shopping_cart.feature:43
+    Given I am on the Amazon home page               # features/steps/common_steps.py:16
+    When I search for "phone case"                   # features/steps/search_steps.py:15
+      Traceback (most recent call last):
+        File "/Users/balajirp/Desktop/Automation Project/.venv/lib/python3.13/site-packages/behave/model.py", line 1329, in run
+          match.run(runner.context)
+          ~~~~~~~~~^^^^^^^^^^^^^^^^
+        File "/Users/balajirp/Desktop/Automation Project/.venv/lib/python3.13/site-packages/behave/matchers.py", line 98, in run
+          self.func(context, *args, **kwargs)
+          ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+        File "features/steps/search_steps.py", line 19, in step_search_for_product
+          context.home_page.search_for_product(search_term)
+          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+        File "/Users/balajirp/Desktop/Automation Project/pages/home_page.py", line 108, in search_for_product
+          self.enter_text(self.SEARCH_INPUT, search_term)
+          ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        File "/Users/balajirp/Desktop/Automation Project/pages/base_page.py", line 217, in enter_text
+          element = self.wait_for_element(locator, timeout, 'clickable')
+        File "/Users/balajirp/Desktop/Automation Project/pages/base_page.py", line 105, in wait_for_element
+          element = wait.until(ec_condition(locator))
+        File "/Users/balajirp/Desktop/Automation Project/.venv/lib/python3.13/site-packages/selenium/webdriver/support/wait.py", line 101, in until
+          raise TimeoutException(message, screen, stacktrace)
+      selenium.common.exceptions.TimeoutException: Message: 
+      Stacktrace:
+      0   chromedriver                        0x0000000102e8bdfc cxxbridge1$str$ptr + 3031016
+      1   chromedriver                        0x0000000102e83cb8 cxxbridge1$str$ptr + 2997924
+      2   chromedriver                        0x000000010297eb90 _RNvCsgXDX2mvAJAg_7___rustc35___rust_no_alloc_shim_is_unstable_v2 + 74192
+      3   chromedriver                        0x00000001029c5ab4 _RNvCsgXDX2mvAJAg_7___rustc35___rust_no_alloc_shim_is_unstable_v2 + 364788
+      4   chromedriver                        0x0000000102a06a28 _RNvCsgXDX2mvAJAg_7___rustc35___rust_no_alloc_shim_is_unstable_v2 + 630888
+      5   chromedriver                        0x00000001029ba22c _RNvCsgXDX2mvAJAg_7___rustc35___rust_no_alloc_shim_is_unstable_v2 + 317548
+      6   chromedriver                        0x0000000102e50194 cxxbridge1$str$ptr + 2786176
+      7   chromedriver                        0x0000000102e53900 cxxbridge1$str$ptr + 2800364
+      8   chromedriver                        0x0000000102e3042c cxxbridge1$str$ptr + 2655768
+      9   chromedriver                        0x0000000102e54170 cxxbridge1$str$ptr + 2802524
+      10  chromedriver                        0x0000000102e20e10 cxxbridge1$str$ptr + 2592764
+      11  chromedriver                        0x0000000102e7314c cxxbridge1$str$ptr + 2929464
+      12  chromedriver                        0x0000000102e732cc cxxbridge1$str$ptr + 2929848
+      13  chromedriver                        0x0000000102e83910 cxxbridge1$str$ptr + 2996988
+      14  libsystem_pthread.dylib             0x000000019e0b1c08 _pthread_start + 136
+      15  libsystem_pthread.dylib             0x000000019e0acba8 thread_start + 8
+      
+      
+      Captured logging:
+      INFO:test:[Add multiple different products to cart] STEP: Given I am on the Amazon home page
+      INFO:HomePage:Navigated to: https://www.amazon.com
+      INFO:HomePage:Opened Amazon home page
+      INFO:test:[Add multiple different products to cart] STEP: When I search for "phone case"
+      ERROR:HomePage:Timeout waiting for element: ('id', 'twotabsearchtextbox')
+      ERROR:environment:    Step failed: When I search for "phone case"
+
+    And I click on the first product                 # None
+    And I add the product to cart                    # None
+    And I click on the Amazon logo                   # None
+    And I search for "screen protector"              # None
+    And I click on the first product                 # None
+    And I add the product to cart                    # None
+    Then the cart count should be updated to 2       # None
+
+  @cart_persist
+  Scenario: Cart persists after navigation   # features/shopping_cart.feature:54
+    Given I am on the Amazon home page       # features/steps/common_steps.py:16
+    When I search for "mouse pad"            # features/steps/search_steps.py:15
+      Traceback (most recent call last):
+        File "/Users/balajirp/Desktop/Automation Project/.venv/lib/python3.13/site-packages/behave/model.py", line 1329, in run
+          match.run(runner.context)
+          ~~~~~~~~~^^^^^^^^^^^^^^^^
+        File "/Users/balajirp/Desktop/Automation Project/.venv/lib/python3.13/site-packages/behave/matchers.py", line 98, in run
+          self.func(context, *args, **kwargs)
+          ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+        File "features/steps/search_steps.py", line 19, in step_search_for_product
+          context.home_page.search_for_product(search_term)
+          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+        File "/Users/balajirp/Desktop/Automation Project/pages/home_page.py", line 108, in search_for_product
+          self.enter_text(self.SEARCH_INPUT, search_term)
+          ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        File "/Users/balajirp/Desktop/Automation Project/pages/base_page.py", line 217, in enter_text
+          element = self.wait_for_element(locator, timeout, 'clickable')
+        File "/Users/balajirp/Desktop/Automation Project/pages/base_page.py", line 105, in wait_for_element
+          element = wait.until(ec_condition(locator))
+        File "/Users/balajirp/Desktop/Automation Project/.venv/lib/python3.13/site-packages/selenium/webdriver/support/wait.py", line 101, in until
+          raise TimeoutException(message, screen, stacktrace)
+      selenium.common.exceptions.TimeoutException: Message: 
+      Stacktrace:
+      0   chromedriver                        0x0000000100c0fdfc cxxbridge1$str$ptr + 3031016
+      1   chromedriver                        0x0000000100c07cb8 cxxbridge1$str$ptr + 2997924
+      2   chromedriver                        0x0000000100702b90 _RNvCsgXDX2mvAJAg_7___rustc35___rust_no_alloc_shim_is_unstable_v2 + 74192
+      3   chromedriver                        0x0000000100749ab4 _RNvCsgXDX2mvAJAg_7___rustc35___rust_no_alloc_shim_is_unstable_v2 + 364788
+      4   chromedriver                        0x000000010078aa28 _RNvCsgXDX2mvAJAg_7___rustc35___rust_no_alloc_shim_is_unstable_v2 + 630888
+      5   chromedriver                        0x000000010073e22c _RNvCsgXDX2mvAJAg_7___rustc35___rust_no_alloc_shim_is_unstable_v2 + 317548
+      6   chromedriver                        0x0000000100bd4194 cxxbridge1$str$ptr + 2786176
+      7   chromedriver                        0x0000000100bd7900 cxxbridge1$str$ptr + 2800364
+      8   chromedriver                        0x0000000100bb442c cxxbridge1$str$ptr + 2655768
+      9   chromedriver                        0x0000000100bd8170 cxxbridge1$str$ptr + 2802524
+      10  chromedriver                        0x0000000100ba4e10 cxxbridge1$str$ptr + 2592764
+      11  chromedriver                        0x0000000100bf714c cxxbridge1$str$ptr + 2929464
+      12  chromedriver                        0x0000000100bf72cc cxxbridge1$str$ptr + 2929848
+      13  chromedriver                        0x0000000100c07910 cxxbridge1$str$ptr + 2996988
+      14  libsystem_pthread.dylib             0x000000019e0b1c08 _pthread_start + 136
+      15  libsystem_pthread.dylib             0x000000019e0acba8 thread_start + 8
+      
+      
+      Captured logging:
+      INFO:test:[Cart persists after navigation] STEP: Given I am on the Amazon home page
+      INFO:HomePage:Navigated to: https://www.amazon.com
+      INFO:HomePage:Opened Amazon home page
+      INFO:test:[Cart persists after navigation] STEP: When I search for "mouse pad"
+      ERROR:HomePage:Timeout waiting for element: ('id', 'twotabsearchtextbox')
+      ERROR:environment:    Step failed: When I search for "mouse pad"
+
+    And I click on the first product         # None
+    And I add the product to cart            # None
+    And I click on the Amazon logo           # None
+    And I navigate to the cart               # None
+    Then the cart should not be empty        # None
+    And I should see the product in the cart # None
+
+  @cart_empty
+  Scenario: Verify empty cart message           # features/shopping_cart.feature:64
+    Given I am on the Amazon home page          # features/steps/common_steps.py:16
+    When I navigate to the cart                 # features/steps/common_steps.py:63
+    And I remove all items from the cart if any # features/steps/cart_steps.py:129
+    Then I should see the empty cart message    # features/steps/cart_steps.py:105
+
+@sort @filter
+Feature: Sort and Filter # features/sort_filter.feature:2
+  As a customer
+  I want to sort and filter search results
+  So that I can find products that match my preferences
+  Background:   # features/sort_filter.feature:7
+
+  @smoke @sort_price_low
+  Scenario: Sort results by price low to high                     # features/sort_filter.feature:11
+    Given I am on the Amazon home page                            # features/steps/common_steps.py:16
+    When I search for "laptop bag"                                # features/steps/search_steps.py:15
+      Traceback (most recent call last):
+        File "/Users/balajirp/Desktop/Automation Project/.venv/lib/python3.13/site-packages/behave/model.py", line 1329, in run
+          match.run(runner.context)
+          ~~~~~~~~~^^^^^^^^^^^^^^^^
+        File "/Users/balajirp/Desktop/Automation Project/.venv/lib/python3.13/site-packages/behave/matchers.py", line 98, in run
+          self.func(context, *args, **kwargs)
+          ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+        File "features/steps/search_steps.py", line 19, in step_search_for_product
+          context.home_page.search_for_product(search_term)
+          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+        File "/Users/balajirp/Desktop/Automation Project/pages/home_page.py", line 108, in search_for_product
+          self.enter_text(self.SEARCH_INPUT, search_term)
+          ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        File "/Users/balajirp/Desktop/Automation Project/pages/base_page.py", line 217, in enter_text
+          element = self.wait_for_element(locator, timeout, 'clickable')
+        File "/Users/balajirp/Desktop/Automation Project/pages/base_page.py", line 105, in wait_for_element
+          element = wait.until(ec_condition(locator))
+        File "/Users/balajirp/Desktop/Automation Project/.venv/lib/python3.13/site-packages/selenium/webdriver/support/wait.py", line 101, in until
+          raise TimeoutException(message, screen, stacktrace)
+      selenium.common.exceptions.TimeoutException: Message: 
+      Stacktrace:
+      0   chromedriver                        0x0000000104623dfc cxxbridge1$str$ptr + 3031016
+      1   chromedriver                        0x000000010461bcb8 cxxbridge1$str$ptr + 2997924
+      2   chromedriver                        0x0000000104116b90 _RNvCsgXDX2mvAJAg_7___rustc35___rust_no_alloc_shim_is_unstable_v2 + 74192
+      3   chromedriver                        0x000000010415dab4 _RNvCsgXDX2mvAJAg_7___rustc35___rust_no_alloc_shim_is_unstable_v2 + 364788
+      4   chromedriver                        0x000000010419ea28 _RNvCsgXDX2mvAJAg_7___rustc35___rust_no_alloc_shim_is_unstable_v2 + 630888
+      5   chromedriver                        0x000000010415222c _RNvCsgXDX2mvAJAg_7___rustc35___rust_no_alloc_shim_is_unstable_v2 + 317548
+      6   chromedriver                        0x00000001045e8194 cxxbridge1$str$ptr + 2786176
+      7   chromedriver                        0x00000001045eb900 cxxbridge1$str$ptr + 2800364
+      8   chromedriver                        0x00000001045c842c cxxbridge1$str$ptr + 2655768
+      9   chromedriver                        0x00000001045ec170 cxxbridge1$str$ptr + 2802524
+      10  chromedriver                        0x00000001045b8e10 cxxbridge1$str$ptr + 2592764
+      11  chromedriver                        0x000000010460b14c cxxbridge1$str$ptr + 2929464
+      12  chromedriver                        0x000000010460b2cc cxxbridge1$str$ptr + 2929848
+      13  chromedriver                        0x000000010461b910 cxxbridge1$str$ptr + 2996988
+      14  libsystem_pthread.dylib             0x000000019e0b1c08 _pthread_start + 136
+      15  libsystem_pthread.dylib             0x000000019e0acba8 thread_start + 8
+      
+      
+      Captured logging:
+      INFO:test:[Sort results by price low to high] STEP: Given I am on the Amazon home page
+      INFO:HomePage:Navigated to: https://www.amazon.com
+      INFO:HomePage:Opened Amazon home page
+      INFO:test:[Sort results by price low to high] STEP: When I search for "laptop bag"
+      ERROR:HomePage:Timeout waiting for element: ('id', 'twotabsearchtextbox')
+      ERROR:environment:    Step failed: When I search for "laptop bag"
+
+    And I sort results by "Price: Low to High"                    # None
+    Then the results should be sorted by price in ascending order # None
+
+  @sort_price_high
+  Scenario: Sort results by price high to low                      # features/sort_filter.feature:17
+    Given I am on the Amazon home page                             # features/steps/common_steps.py:16
+    When I search for "gaming keyboard"                            # features/steps/search_steps.py:15
+    And I sort results by "Price: High to Low"                     # features/steps/sort_filter_steps.py:16
+    Then the results should be sorted by price in descending order # features/steps/sort_filter_steps.py:55
+      Assertion Failed: Prices not sorted descending: [169.0, 2736.0, 919.0, 194.0]
+      Captured logging:
+      INFO:test:[Sort results by price high to low] STEP: Given I am on the Amazon home page
+      INFO:HomePage:Navigated to: https://www.amazon.com
+      INFO:HomePage:Opened Amazon home page
+      INFO:test:[Sort results by price high to low] STEP: When I search for "gaming keyboard"
+      INFO:HomePage:Searched for: gaming keyboard
+      INFO:test:[Sort results by price high to low] STEP: And I sort results by "Price: High to Low"
+      INFO:SearchResultsPage:Sorted by: Price: High to Low
+      INFO:test:[Sort results by price high to low] STEP: Then the results should be sorted by price in descending order
+      ERROR:environment:    Step failed: Then the results should be sorted by price in descending order
+
+
+  @sort_reviews
+  Scenario: Sort results by customer reviews                    # features/sort_filter.feature:23
+    Given I am on the Amazon home page                          # features/steps/common_steps.py:16
+    When I search for "wireless earbuds"                        # features/steps/search_steps.py:15
+    And I sort results by "Avg. Customer Review"                # features/steps/sort_filter_steps.py:16
+    Then the results should display highly rated products first # features/steps/sort_filter_steps.py:82
+      Assertion Failed: No results displayed after sorting by reviews
+      Captured logging:
+      INFO:test:[Sort results by customer reviews] STEP: Given I am on the Amazon home page
+      INFO:HomePage:Navigated to: https://www.amazon.com
+      INFO:HomePage:Opened Amazon home page
+      INFO:test:[Sort results by customer reviews] STEP: When I search for "wireless earbuds"
+      INFO:HomePage:Searched for: wireless earbuds
+      INFO:test:[Sort results by customer reviews] STEP: And I sort results by "Avg. Customer Review"
+      INFO:SearchResultsPage:Sorted by: Avg. Customer Review
+      INFO:test:[Sort results by customer reviews] STEP: Then the results should display highly rated products first
+      ERROR:environment:    Step failed: Then the results should display highly rated products first
+
+
+  @filter_prime
+  Scenario: Filter results by Prime eligibility       # features/sort_filter.feature:29
+    Given I am on the Amazon home page                # features/steps/common_steps.py:16
+    When I search for "coffee maker"                  # features/steps/search_steps.py:15
+    And I apply the Prime filter                      # features/steps/sort_filter_steps.py:99
+      Traceback (most recent call last):
+        File "/Users/balajirp/Desktop/Automation Project/.venv/lib/python3.13/site-packages/behave/model.py", line 1329, in run
+          match.run(runner.context)
+          ~~~~~~~~~^^^^^^^^^^^^^^^^
+        File "/Users/balajirp/Desktop/Automation Project/.venv/lib/python3.13/site-packages/behave/matchers.py", line 98, in run
+          self.func(context, *args, **kwargs)
+          ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+        File "features/steps/sort_filter_steps.py", line 103, in step_apply_prime_filter
+          context.search_results_page.filter_by_prime()
+          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+        File "/Users/balajirp/Desktop/Automation Project/pages/search_results_page.py", line 293, in filter_by_prime
+          self.click(self.PRIME_FILTER)
+          ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+        File "/Users/balajirp/Desktop/Automation Project/pages/base_page.py", line 177, in click
+          element = self.wait_for_element(locator, timeout, 'clickable')
+        File "/Users/balajirp/Desktop/Automation Project/pages/base_page.py", line 105, in wait_for_element
+          element = wait.until(ec_condition(locator))
+        File "/Users/balajirp/Desktop/Automation Project/.venv/lib/python3.13/site-packages/selenium/webdriver/support/wait.py", line 101, in until
+          raise TimeoutException(message, screen, stacktrace)
+      selenium.common.exceptions.TimeoutException: Message: 
+      Stacktrace:
+      0   chromedriver                        0x0000000104b4fdfc cxxbridge1$str$ptr + 3031016
+      1   chromedriver                        0x0000000104b47cb8 cxxbridge1$str$ptr + 2997924
+      2   chromedriver                        0x0000000104642b90 _RNvCsgXDX2mvAJAg_7___rustc35___rust_no_alloc_shim_is_unstable_v2 + 74192
+      3   chromedriver                        0x0000000104689ab4 _RNvCsgXDX2mvAJAg_7___rustc35___rust_no_alloc_shim_is_unstable_v2 + 364788
+      4   chromedriver                        0x00000001046caa28 _RNvCsgXDX2mvAJAg_7___rustc35___rust_no_alloc_shim_is_unstable_v2 + 630888
+      5   chromedriver                        0x000000010467e22c _RNvCsgXDX2mvAJAg_7___rustc35___rust_no_alloc_shim_is_unstable_v2 + 317548
+      6   chromedriver                        0x0000000104b14194 cxxbridge1$str$ptr + 2786176
+      7   chromedriver                        0x0000000104b17900 cxxbridge1$str$ptr + 2800364
+      8   chromedriver                        0x0000000104af442c cxxbridge1$str$ptr + 2655768
+      9   chromedriver                        0x0000000104b18170 cxxbridge1$str$ptr + 2802524
+      10  chromedriver                        0x0000000104ae4e10 cxxbridge1$str$ptr + 2592764
+      11  chromedriver                        0x0000000104b3714c cxxbridge1$str$ptr + 2929464
+      12  chromedriver                        0x0000000104b372cc cxxbridge1$str$ptr + 2929848
+      13  chromedriver                        0x0000000104b47910 cxxbridge1$str$ptr + 2996988
+      14  libsystem_pthread.dylib             0x000000019e0b1c08 _pthread_start + 136
+      15  libsystem_pthread.dylib             0x000000019e0acba8 thread_start + 8
+      
+      
+      Captured logging:
+      INFO:test:[Filter results by Prime eligibility] STEP: Given I am on the Amazon home page
+      INFO:HomePage:Navigated to: https://www.amazon.com
+      INFO:HomePage:Opened Amazon home page
+      INFO:test:[Filter results by Prime eligibility] STEP: When I search for "coffee maker"
+      INFO:HomePage:Searched for: coffee maker
+      INFO:test:[Filter results by Prime eligibility] STEP: And I apply the Prime filter
+      ERROR:SearchResultsPage:Timeout waiting for element: ('css selector', "a[aria-label*='Prime']")
+      ERROR:SearchResultsPage:Timeout waiting for element: ('css selector', "span[data-componenttype='s-prime-filter'] input[type='checkbox']")
+      ERROR:environment:    Step failed: And I apply the Prime filter
+
+    Then the results should show Prime eligible items # None
+    And the Prime filter should be active in the URL  # None
+
+  @filter_price_range
+  Scenario: Filter results by price range                        # features/sort_filter.feature:36
+    Given I am on the Amazon home page                           # features/steps/common_steps.py:16
+    When I search for "backpack"                                 # features/steps/search_steps.py:15
+    And I set the minimum price to "25"                          # features/steps/sort_filter_steps.py:106
+    And I set the maximum price to "75"                          # features/steps/sort_filter_steps.py:112
+    And I apply the price filter                                 # features/steps/sort_filter_steps.py:118
+      Traceback (most recent call last):
+        File "/Users/balajirp/Desktop/Automation Project/.venv/lib/python3.13/site-packages/behave/model.py", line 1329, in run
+          match.run(runner.context)
+          ~~~~~~~~~^^^^^^^^^^^^^^^^
+        File "/Users/balajirp/Desktop/Automation Project/.venv/lib/python3.13/site-packages/behave/matchers.py", line 98, in run
+          self.func(context, *args, **kwargs)
+          ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+        File "features/steps/sort_filter_steps.py", line 124, in step_apply_price_filter
+          context.search_results_page.filter_by_price_range(min_price, max_price)
+          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+        File "/Users/balajirp/Desktop/Automation Project/pages/search_results_page.py", line 306, in filter_by_price_range
+          self.enter_text(self.PRICE_MIN_INPUT, min_price)
+          ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        File "/Users/balajirp/Desktop/Automation Project/pages/base_page.py", line 217, in enter_text
+          element = self.wait_for_element(locator, timeout, 'clickable')
+        File "/Users/balajirp/Desktop/Automation Project/pages/base_page.py", line 105, in wait_for_element
+          element = wait.until(ec_condition(locator))
+        File "/Users/balajirp/Desktop/Automation Project/.venv/lib/python3.13/site-packages/selenium/webdriver/support/wait.py", line 101, in until
+          raise TimeoutException(message, screen, stacktrace)
+      selenium.common.exceptions.TimeoutException: Message: 
+      Stacktrace:
+      0   chromedriver                        0x0000000102a83dfc cxxbridge1$str$ptr + 3031016
+      1   chromedriver                        0x0000000102a7bcb8 cxxbridge1$str$ptr + 2997924
+      2   chromedriver                        0x0000000102576b90 _RNvCsgXDX2mvAJAg_7___rustc35___rust_no_alloc_shim_is_unstable_v2 + 74192
+      3   chromedriver                        0x00000001025bdab4 _RNvCsgXDX2mvAJAg_7___rustc35___rust_no_alloc_shim_is_unstable_v2 + 364788
+      4   chromedriver                        0x00000001025fea28 _RNvCsgXDX2mvAJAg_7___rustc35___rust_no_alloc_shim_is_unstable_v2 + 630888
+      5   chromedriver                        0x00000001025b222c _RNvCsgXDX2mvAJAg_7___rustc35___rust_no_alloc_shim_is_unstable_v2 + 317548
+      6   chromedriver                        0x0000000102a48194 cxxbridge1$str$ptr + 2786176
+      7   chromedriver                        0x0000000102a4b900 cxxbridge1$str$ptr + 2800364
+      8   chromedriver                        0x0000000102a2842c cxxbridge1$str$ptr + 2655768
+      9   chromedriver                        0x0000000102a4c170 cxxbridge1$str$ptr + 2802524
+      10  chromedriver                        0x0000000102a18e10 cxxbridge1$str$ptr + 2592764
+      11  chromedriver                        0x0000000102a6b14c cxxbridge1$str$ptr + 2929464
+      12  chromedriver                        0x0000000102a6b2cc cxxbridge1$str$ptr + 2929848
+      13  chromedriver                        0x0000000102a7b910 cxxbridge1$str$ptr + 2996988
+      14  libsystem_pthread.dylib             0x000000019e0b1c08 _pthread_start + 136
+      15  libsystem_pthread.dylib             0x000000019e0acba8 thread_start + 8
+      
+      
+      Captured logging:
+      INFO:test:[Filter results by price range] STEP: Given I am on the Amazon home page
+      INFO:HomePage:Navigated to: https://www.amazon.com
+      INFO:HomePage:Opened Amazon home page
+      INFO:test:[Filter results by price range] STEP: When I search for "backpack"
+      INFO:HomePage:Searched for: backpack
+      INFO:test:[Filter results by price range] STEP: And I set the minimum price to "25"
+      INFO:test:[Filter results by price range] STEP: And I set the maximum price to "75"
+      INFO:test:[Filter results by price range] STEP: And I apply the price filter
+      ERROR:SearchResultsPage:Timeout waiting for element: ('id', 'low-price')
+      ERROR:environment:    Step failed: And I apply the price filter
+
+    Then the results should show products within the price range # None
+
+  @filter_brand
+  Scenario: Filter results by brand                               # features/sort_filter.feature:44
+    Given I am on the Amazon home page                            # features/steps/common_steps.py:16
+    When I search for "running shoes"                             # features/steps/search_steps.py:15
+    And I filter by brand "Nike"                                  # features/steps/sort_filter_steps.py:127
+    Then the results should show products from the selected brand # features/steps/sort_filter_steps.py:198
+
+  @filter_rating
+  Scenario: Filter results by customer rating                  # features/sort_filter.feature:50
+    Given I am on the Amazon home page                         # features/steps/common_steps.py:16
+    When I search for "yoga mat"                               # features/steps/search_steps.py:15
+      Traceback (most recent call last):
+        File "/Users/balajirp/Desktop/Automation Project/.venv/lib/python3.13/site-packages/behave/model.py", line 1329, in run
+          match.run(runner.context)
+          ~~~~~~~~~^^^^^^^^^^^^^^^^
+        File "/Users/balajirp/Desktop/Automation Project/.venv/lib/python3.13/site-packages/behave/matchers.py", line 98, in run
+          self.func(context, *args, **kwargs)
+          ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+        File "features/steps/search_steps.py", line 19, in step_search_for_product
+          context.home_page.search_for_product(search_term)
+          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+        File "/Users/balajirp/Desktop/Automation Project/pages/home_page.py", line 108, in search_for_product
+          self.enter_text(self.SEARCH_INPUT, search_term)
+          ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        File "/Users/balajirp/Desktop/Automation Project/pages/base_page.py", line 217, in enter_text
+          element = self.wait_for_element(locator, timeout, 'clickable')
+        File "/Users/balajirp/Desktop/Automation Project/pages/base_page.py", line 105, in wait_for_element
+          element = wait.until(ec_condition(locator))
+        File "/Users/balajirp/Desktop/Automation Project/.venv/lib/python3.13/site-packages/selenium/webdriver/support/wait.py", line 101, in until
+          raise TimeoutException(message, screen, stacktrace)
+      selenium.common.exceptions.TimeoutException: Message: 
+      Stacktrace:
+      0   chromedriver                        0x0000000102d47dfc cxxbridge1$str$ptr + 3031016
+      1   chromedriver                        0x0000000102d3fcb8 cxxbridge1$str$ptr + 2997924
+      2   chromedriver                        0x000000010283ab90 _RNvCsgXDX2mvAJAg_7___rustc35___rust_no_alloc_shim_is_unstable_v2 + 74192
+      3   chromedriver                        0x0000000102881ab4 _RNvCsgXDX2mvAJAg_7___rustc35___rust_no_alloc_shim_is_unstable_v2 + 364788
+      4   chromedriver                        0x00000001028c2a28 _RNvCsgXDX2mvAJAg_7___rustc35___rust_no_alloc_shim_is_unstable_v2 + 630888
+      5   chromedriver                        0x000000010287622c _RNvCsgXDX2mvAJAg_7___rustc35___rust_no_alloc_shim_is_unstable_v2 + 317548
+      6   chromedriver                        0x0000000102d0c194 cxxbridge1$str$ptr + 2786176
+      7   chromedriver                        0x0000000102d0f900 cxxbridge1$str$ptr + 2800364
+      8   chromedriver                        0x0000000102cec42c cxxbridge1$str$ptr + 2655768
+      9   chromedriver                        0x0000000102d10170 cxxbridge1$str$ptr + 2802524
+      10  chromedriver                        0x0000000102cdce10 cxxbridge1$str$ptr + 2592764
+      11  chromedriver                        0x0000000102d2f14c cxxbridge1$str$ptr + 2929464
+      12  chromedriver                        0x0000000102d2f2cc cxxbridge1$str$ptr + 2929848
+      13  chromedriver                        0x0000000102d3f910 cxxbridge1$str$ptr + 2996988
+      14  libsystem_pthread.dylib             0x000000019e0b1c08 _pthread_start + 136
+      15  libsystem_pthread.dylib             0x000000019e0acba8 thread_start + 8
+      
+      
+      Captured logging:
+      INFO:test:[Filter results by customer rating] STEP: Given I am on the Amazon home page
+      INFO:HomePage:Navigated to: https://www.amazon.com
+      INFO:HomePage:Opened Amazon home page
+      INFO:test:[Filter results by customer rating] STEP: When I search for "yoga mat"
+      ERROR:HomePage:Timeout waiting for element: ('id', 'twotabsearchtextbox')
+      ERROR:environment:    Step failed: When I search for "yoga mat"
+
+    And I filter by 4 stars and up                             # None
+    Then the results should show products with 4+ star ratings # None
+
+  @filter_combined
+  Scenario: Apply multiple filters                               # features/sort_filter.feature:56
+    Given I am on the Amazon home page                           # features/steps/common_steps.py:16
+    When I search for "headphones"                               # features/steps/search_steps.py:15
+      Traceback (most recent call last):
+        File "/Users/balajirp/Desktop/Automation Project/.venv/lib/python3.13/site-packages/behave/model.py", line 1329, in run
+          match.run(runner.context)
+          ~~~~~~~~~^^^^^^^^^^^^^^^^
+        File "/Users/balajirp/Desktop/Automation Project/.venv/lib/python3.13/site-packages/behave/matchers.py", line 98, in run
+          self.func(context, *args, **kwargs)
+          ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+        File "features/steps/search_steps.py", line 19, in step_search_for_product
+          context.home_page.search_for_product(search_term)
+          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+        File "/Users/balajirp/Desktop/Automation Project/pages/home_page.py", line 108, in search_for_product
+          self.enter_text(self.SEARCH_INPUT, search_term)
+          ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        File "/Users/balajirp/Desktop/Automation Project/pages/base_page.py", line 217, in enter_text
+          element = self.wait_for_element(locator, timeout, 'clickable')
+        File "/Users/balajirp/Desktop/Automation Project/pages/base_page.py", line 105, in wait_for_element
+          element = wait.until(ec_condition(locator))
+        File "/Users/balajirp/Desktop/Automation Project/.venv/lib/python3.13/site-packages/selenium/webdriver/support/wait.py", line 101, in until
+          raise TimeoutException(message, screen, stacktrace)
+      selenium.common.exceptions.TimeoutException: Message: 
+      Stacktrace:
+      0   chromedriver                        0x0000000102c0fdfc cxxbridge1$str$ptr + 3031016
+      1   chromedriver                        0x0000000102c07cb8 cxxbridge1$str$ptr + 2997924
+      2   chromedriver                        0x0000000102702b90 _RNvCsgXDX2mvAJAg_7___rustc35___rust_no_alloc_shim_is_unstable_v2 + 74192
+      3   chromedriver                        0x0000000102749ab4 _RNvCsgXDX2mvAJAg_7___rustc35___rust_no_alloc_shim_is_unstable_v2 + 364788
+      4   chromedriver                        0x000000010278aa28 _RNvCsgXDX2mvAJAg_7___rustc35___rust_no_alloc_shim_is_unstable_v2 + 630888
+      5   chromedriver                        0x000000010273e22c _RNvCsgXDX2mvAJAg_7___rustc35___rust_no_alloc_shim_is_unstable_v2 + 317548
+      6   chromedriver                        0x0000000102bd4194 cxxbridge1$str$ptr + 2786176
+      7   chromedriver                        0x0000000102bd7900 cxxbridge1$str$ptr + 2800364
+      8   chromedriver                        0x0000000102bb442c cxxbridge1$str$ptr + 2655768
+      9   chromedriver                        0x0000000102bd8170 cxxbridge1$str$ptr + 2802524
+      10  chromedriver                        0x0000000102ba4e10 cxxbridge1$str$ptr + 2592764
+      11  chromedriver                        0x0000000102bf714c cxxbridge1$str$ptr + 2929464
+      12  chromedriver                        0x0000000102bf72cc cxxbridge1$str$ptr + 2929848
+      13  chromedriver                        0x0000000102c07910 cxxbridge1$str$ptr + 2996988
+      14  libsystem_pthread.dylib             0x000000019e0b1c08 _pthread_start + 136
+      15  libsystem_pthread.dylib             0x000000019e0acba8 thread_start + 8
+      
+      
+      Captured logging:
+      INFO:test:[Apply multiple filters] STEP: Given I am on the Amazon home page
+      INFO:HomePage:Navigated to: https://www.amazon.com
+      INFO:HomePage:Opened Amazon home page
+      INFO:test:[Apply multiple filters] STEP: When I search for "headphones"
+      ERROR:HomePage:Timeout waiting for element: ('id', 'twotabsearchtextbox')
+      ERROR:environment:    Step failed: When I search for "headphones"
+
+    And I apply the Prime filter                                 # None
+    And I sort results by "Price: Low to High"                   # None
+    Then the results should show Prime eligible items            # None
+    And the results should be sorted by price in ascending order # None
+
+  @filter_clear
+  Scenario: Clear applied filters             # features/sort_filter.feature:64
+    Given I am on the Amazon home page        # features/steps/common_steps.py:16
+    When I search for "monitor"               # features/steps/search_steps.py:15
+      Traceback (most recent call last):
+        File "/Users/balajirp/Desktop/Automation Project/.venv/lib/python3.13/site-packages/behave/model.py", line 1329, in run
+          match.run(runner.context)
+          ~~~~~~~~~^^^^^^^^^^^^^^^^
+        File "/Users/balajirp/Desktop/Automation Project/.venv/lib/python3.13/site-packages/behave/matchers.py", line 98, in run
+          self.func(context, *args, **kwargs)
+          ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+        File "features/steps/search_steps.py", line 19, in step_search_for_product
+          context.home_page.search_for_product(search_term)
+          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+        File "/Users/balajirp/Desktop/Automation Project/pages/home_page.py", line 108, in search_for_product
+          self.enter_text(self.SEARCH_INPUT, search_term)
+          ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        File "/Users/balajirp/Desktop/Automation Project/pages/base_page.py", line 217, in enter_text
+          element = self.wait_for_element(locator, timeout, 'clickable')
+        File "/Users/balajirp/Desktop/Automation Project/pages/base_page.py", line 105, in wait_for_element
+          element = wait.until(ec_condition(locator))
+        File "/Users/balajirp/Desktop/Automation Project/.venv/lib/python3.13/site-packages/selenium/webdriver/support/wait.py", line 101, in until
+          raise TimeoutException(message, screen, stacktrace)
+      selenium.common.exceptions.TimeoutException: Message: 
+      Stacktrace:
+      0   chromedriver                        0x0000000102debdfc cxxbridge1$str$ptr + 3031016
+      1   chromedriver                        0x0000000102de3cb8 cxxbridge1$str$ptr + 2997924
+      2   chromedriver                        0x00000001028deb90 _RNvCsgXDX2mvAJAg_7___rustc35___rust_no_alloc_shim_is_unstable_v2 + 74192
+      3   chromedriver                        0x0000000102925ab4 _RNvCsgXDX2mvAJAg_7___rustc35___rust_no_alloc_shim_is_unstable_v2 + 364788
+      4   chromedriver                        0x0000000102966a28 _RNvCsgXDX2mvAJAg_7___rustc35___rust_no_alloc_shim_is_unstable_v2 + 630888
+      5   chromedriver                        0x000000010291a22c _RNvCsgXDX2mvAJAg_7___rustc35___rust_no_alloc_shim_is_unstable_v2 + 317548
+      6   chromedriver                        0x0000000102db0194 cxxbridge1$str$ptr + 2786176
+      7   chromedriver                        0x0000000102db3900 cxxbridge1$str$ptr + 2800364
+      8   chromedriver                        0x0000000102d9042c cxxbridge1$str$ptr + 2655768
+      9   chromedriver                        0x0000000102db4170 cxxbridge1$str$ptr + 2802524
+      10  chromedriver                        0x0000000102d80e10 cxxbridge1$str$ptr + 2592764
+      11  chromedriver                        0x0000000102dd314c cxxbridge1$str$ptr + 2929464
+      12  chromedriver                        0x0000000102dd32cc cxxbridge1$str$ptr + 2929848
+      13  chromedriver                        0x0000000102de3910 cxxbridge1$str$ptr + 2996988
+      14  libsystem_pthread.dylib             0x000000019e0b1c08 _pthread_start + 136
+      15  libsystem_pthread.dylib             0x000000019e0acba8 thread_start + 8
+      
+      
+      Captured logging:
+      INFO:test:[Clear applied filters] STEP: Given I am on the Amazon home page
+      INFO:HomePage:Navigated to: https://www.amazon.com
+      INFO:HomePage:Opened Amazon home page
+      INFO:test:[Clear applied filters] STEP: When I search for "monitor"
+      ERROR:HomePage:Timeout waiting for element: ('id', 'twotabsearchtextbox')
+      ERROR:environment:    Step failed: When I search for "monitor"
+
+    And I apply the Prime filter              # None
+    And I clear all filters                   # None
+    Then all filters should be removed        # None
+    And I should see more results than before # None
+
+  @sort_persist
+  Scenario: Sort preference persists during pagination                  # features/sort_filter.feature:72
+    Given I am on the Amazon home page                                  # features/steps/common_steps.py:16
+    When I search for "books"                                           # features/steps/search_steps.py:15
+      Traceback (most recent call last):
+        File "/Users/balajirp/Desktop/Automation Project/.venv/lib/python3.13/site-packages/behave/model.py", line 1329, in run
+          match.run(runner.context)
+          ~~~~~~~~~^^^^^^^^^^^^^^^^
+        File "/Users/balajirp/Desktop/Automation Project/.venv/lib/python3.13/site-packages/behave/matchers.py", line 98, in run
+          self.func(context, *args, **kwargs)
+          ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+        File "features/steps/search_steps.py", line 19, in step_search_for_product
+          context.home_page.search_for_product(search_term)
+          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+        File "/Users/balajirp/Desktop/Automation Project/pages/home_page.py", line 108, in search_for_product
+          self.enter_text(self.SEARCH_INPUT, search_term)
+          ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        File "/Users/balajirp/Desktop/Automation Project/pages/base_page.py", line 217, in enter_text
+          element = self.wait_for_element(locator, timeout, 'clickable')
+        File "/Users/balajirp/Desktop/Automation Project/pages/base_page.py", line 105, in wait_for_element
+          element = wait.until(ec_condition(locator))
+        File "/Users/balajirp/Desktop/Automation Project/.venv/lib/python3.13/site-packages/selenium/webdriver/support/wait.py", line 101, in until
+          raise TimeoutException(message, screen, stacktrace)
+      selenium.common.exceptions.TimeoutException: Message: 
+      Stacktrace:
+      0   chromedriver                        0x00000001051dbdfc cxxbridge1$str$ptr + 3031016
+      1   chromedriver                        0x00000001051d3cb8 cxxbridge1$str$ptr + 2997924
+      2   chromedriver                        0x0000000104cceb90 _RNvCsgXDX2mvAJAg_7___rustc35___rust_no_alloc_shim_is_unstable_v2 + 74192
+      3   chromedriver                        0x0000000104d15ab4 _RNvCsgXDX2mvAJAg_7___rustc35___rust_no_alloc_shim_is_unstable_v2 + 364788
+      4   chromedriver                        0x0000000104d56a28 _RNvCsgXDX2mvAJAg_7___rustc35___rust_no_alloc_shim_is_unstable_v2 + 630888
+      5   chromedriver                        0x0000000104d0a22c _RNvCsgXDX2mvAJAg_7___rustc35___rust_no_alloc_shim_is_unstable_v2 + 317548
+      6   chromedriver                        0x00000001051a0194 cxxbridge1$str$ptr + 2786176
+      7   chromedriver                        0x00000001051a3900 cxxbridge1$str$ptr + 2800364
+      8   chromedriver                        0x000000010518042c cxxbridge1$str$ptr + 2655768
+      9   chromedriver                        0x00000001051a4170 cxxbridge1$str$ptr + 2802524
+      10  chromedriver                        0x0000000105170e10 cxxbridge1$str$ptr + 2592764
+      11  chromedriver                        0x00000001051c314c cxxbridge1$str$ptr + 2929464
+      12  chromedriver                        0x00000001051c32cc cxxbridge1$str$ptr + 2929848
+      13  chromedriver                        0x00000001051d3910 cxxbridge1$str$ptr + 2996988
+      14  libsystem_pthread.dylib             0x000000019e0b1c08 _pthread_start + 136
+      15  libsystem_pthread.dylib             0x000000019e0acba8 thread_start + 8
+      
+      
+      Captured logging:
+      INFO:test:[Sort preference persists during pagination] STEP: Given I am on the Amazon home page
+      INFO:HomePage:Navigated to: https://www.amazon.com
+      INFO:HomePage:Opened Amazon home page
+      INFO:test:[Sort preference persists during pagination] STEP: When I search for "books"
+      ERROR:HomePage:Timeout waiting for element: ('id', 'twotabsearchtextbox')
+      ERROR:environment:    Step failed: When I search for "books"
+
+    And I sort results by "Price: Low to High"                          # None
+    And I go to the next page                                           # None
+    Then the results should still be sorted by price in ascending order # None
+

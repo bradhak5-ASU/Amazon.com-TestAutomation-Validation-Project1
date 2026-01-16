@@ -1,0 +1,48 @@
+.gitignore file for test automation project
+
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual environments
+venv/
+env/
+.env/
+.venv/
+
+# IDE settings
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# Test reports and screenshots
+reports/screenshots/*.png
+reports/logs/*.log
+reports/junit/*.xml
+reports/allure/
+
+# WebDriver downloads
+drivers/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Distribution / packaging
+dist/
+build/
+*.egg-info/
+
+# Pytest cache
+.pytest_cache/
+.cache/
+
+# Behave cache
+.behave/
+
+# Coverage reports
+htmlcov/
+.coverage
+coverage.xml

@@ -1,0 +1,57 @@
+# Test Automation Framework Configuration
+# Amazon.com E-commerce Testing
+
+# Environment Settings
+environment:
+  name: "production"
+  base_url: "https://www.amazon.com"
+
+# Browser Configuration
+browser:
+  # Supported: chrome, firefox, edge
+  name: "chrome"
+  headless: false
+  # Window size (set to "maximize" or specific dimensions like "1920x1080")
+  window_size: "maximize"
+  # Implicit wait (seconds) - not recommended, use explicit waits
+  implicit_wait: 0
+
+# Timeout Settings (in seconds)
+timeouts:
+  # Default explicit wait timeout
+  default: 10
+  # Page load timeout
+  page_load: 30
+  # Script execution timeout
+  script: 30
+  # Short wait for quick operations
+  short: 5
+  # Long wait for slow operations (like cart updates)
+  long: 20
+
+# Screenshot Settings
+screenshots:
+  # Take screenshot on failure
+  on_failure: true
+  # Take screenshot on every step
+  on_every_step: false
+  # Screenshot directory
+  directory: "reports/screenshots"
+
+# Logging Settings
+logging:
+  level: "INFO"
+  # Log file path
+  file: "reports/logs/test_execution.log"
+  # Log format
+  format: "%(asctime)s - %(levelname)s - %(name)s - %(message)s"
+
+# Test Data
+test_data:
+  # Default search terms for testing
+  search_terms:
+    - "laptop"
+    - "wireless headphones"
+    - "python programming book"
+  # Default product category
+  default_category: "Electronics"
